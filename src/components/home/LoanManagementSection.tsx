@@ -1,183 +1,205 @@
 "use client";
 
-import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Package, CreditCard, ShieldCheck, BarChart3, ChevronRight } from 'lucide-react';
-import loanImage from '@/assets/loan.jpg';
+import { 
+  Zap, 
+  ArrowRight, 
+  ArrowLeft, 
+  BookOpen, 
+  Award, 
+  Heart 
+} from 'lucide-react';
 
-const tabs = [
+interface CaseStudy {
+  id: string;
+  title: string;
+  category: string;
+  bgClass: string;
+  textClass: string;
+  image?: string;
+  href: string;
+}
+
+const smallCaseStudies: CaseStudy[] = [
   {
-    id: 'core',
-    label: 'Core Lending & Accounts',
-    icon: Package,
-    features: [
-      'Create loan types, interest rates, fees, tenure, and repayment rules.',
-      'Create and manage individual loans for borrowers seamlessly.',
-      'Automatically generate EMI, monthly, and interest-only schedules.',
-      'Handles complex interest structures and accruals.'
-    ]
+    id: 'nots',
+    title: 'From Campus Halls to National Platform: nots.co.zw',
+    category: 'EdTech & Academics',
+    bgClass: 'bg-[#1e293b]',
+    textClass: 'text-white',
+    image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80',
+    href: '/case-studies/nots-co-zw',
   },
   {
-    id: 'operations',
-    label: 'Operations & Processing',
-    icon: CreditCard,
-    features: [
-      'Record and process money given to borrowers instantly.',
-      'Allocate payments against principal, interest, and penalties automatically.',
-      'Temporarily suspend or modify repayment obligations with moratoriums.',
-      'Handle problematic loans, settlements and write-offs.'
-    ]
+    id: 'joyful',
+    title: 'The Journey of Effortless Event RSVPs: joyful.co.zw',
+    category: 'Events & Digital RSVP',
+    bgClass: 'bg-[#fbe8e4]',
+    textClass: 'text-white',
+    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
+    href: '/case-studies/joyful-co-zw',
   },
   {
-    id: 'risk',
-    label: 'Risk, Compliance & Security',
-    icon: ShieldCheck,
-    features: [
-      'Track Days Past Due (DPD) and manage overdue loans effectively.',
-      'Classify loans as Non-Performing Assets (NPA) based on rules.',
-      'Track collateral, valuation, release and potential shortfall.',
-      'Enforce role-based permissions and configurable approval workflows.'
-    ]
+    id: 'unify',
+    title: 'Transforming Student Housing Management: unify.co.zw',
+    category: 'Student Housing & PropTech',
+    bgClass: 'bg-[#e2d7c5]',
+    textClass: 'text-[#1E1D28]',
+    image: '/shousing.png',
+    href: '/case-studies/unify-co-zw',
   },
-  {
-    id: 'finance',
-    label: 'Finance & Integration',
-    icon: BarChart3,
-    features: [
-      'Automated accounting entries, ledgers and reconciliation.',
-      'Automate invoicing, settlement charges, and taxation.',
-      'Manage multiple lenders sharing a loan with Co-Lending modules.',
-      'REST APIs for connecting mobile apps, websites and external systems.'
-    ]
-  }
 ];
 
 export const LoanManagementSection = () => {
-  const [activeTab, setActiveTab] = useState(tabs[0].id);
-
-  const activeData = tabs.find(t => t.id === activeTab) || tabs[0];
-
   return (
-    <section className="bg-[#1a1a24] py-20 md:py-32 font-cerebri selection:bg-electric-blue/30">
-      <div className="section-container">
+    <section className="relative py-12 sm:py-16 md:py-20 bg-white font-cerebri overflow-hidden border-b border-gray-100">
+      <div className="section-container max-w-7xl mx-auto px-4 sm:px-6">
         
-        {/* Header */}
-        <div className="mb-16">
-          <h2 className="text-3xl md:text-5xl font-light text-white tracking-tight">
-            Loan Management System
+        {/* Top Header Row */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 sm:mb-10">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-charcoal">
+            Explore Our Case Studies
           </h2>
         </div>
 
-        {/* Layout */}
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-8 xl:gap-16 relative">
+        {/* ── Main Content Grid Mirroring Reference Image ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
           
-          {/* Left Navigation */}
-          <div className="w-full lg:w-[280px] flex-shrink-0 flex flex-row lg:flex-col gap-3 lg:gap-2 overflow-x-auto pb-4 lg:pb-0 snap-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-            {tabs.map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center flex-shrink-0 snap-start text-left py-2.5 px-4 lg:py-4 lg:px-2 rounded-full lg:rounded-none group focus:outline-none transition-colors duration-300 ${
-                    isActive ? 'text-white bg-white/10 lg:bg-transparent' : 'text-white/60 hover:text-white/80 bg-white/5 lg:bg-transparent'
-                  }`}
-                >
-                  <div className="w-6 flex-shrink-0 overflow-hidden relative h-5 hidden lg:flex items-center">
-                    <AnimatePresence>
-                      {isActive && (
-                        <motion.div
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          exit={{ opacity: 0, x: -10 }}
-                          transition={{ duration: 0.2 }}
-                          className="absolute left-0"
-                        >
-                          <ChevronRight className="w-4 h-4 text-white" strokeWidth={2} />
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                  <span className={`text-[15px] lg:text-lg transition-all duration-300 ${isActive ? 'font-medium lg:translate-x-1' : 'font-light'}`}>
-                    {tab.label}
-                  </span>
-                </button>
-              );
-            })}
-
-            <div className="mt-12 pl-8 hidden lg:block">
-              <Link href="/loan-management" className="inline-flex items-center gap-2 text-electric-blue font-light hover:opacity-80 transition-opacity border-b border-electric-blue/30 hover:border-electric-blue pb-1 text-sm tracking-wide">
-                View all modules
-                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+          {/* Left Hero Card (Featured Case Study - Side-by-side text and student image) */}
+          <div className="lg:col-span-5 bg-[#eef5ee] rounded-2xl pt-6 px-6 sm:pt-7 sm:px-7 pb-0 flex flex-col justify-between relative overflow-hidden min-h-[380px] sm:min-h-[420px] md:min-h-[450px] border border-white shadow-none">
+            {/* Card Top Row: Title + Arrow Nav Button */}
+            <div className="flex items-start justify-between gap-3 mb-2 relative z-10">
+              <h3 className="text-xl sm:text-2xl font-semibold text-charcoal tracking-tight leading-[1.2]">
+                Scaling Campus Learning: <br />
+                The Story of nots.co.zw
+              </h3>
+              <Link
+                href="/case-studies/nots-co-zw"
+                className="w-9 h-9 rounded-full bg-white flex items-center justify-center shrink-0 text-charcoal hover:bg-electric-blue hover:text-white transition-colors border border-white shadow-none"
+                aria-label="View nots.co.zw case study"
+              >
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
+
+            {/* Middle & Bottom Section: Text side-by-side with the student image */}
+            <div className="grid grid-cols-12 gap-3 items-end mt-auto relative z-10">
+              {/* Left Side: Descriptive Text */}
+              <div className="col-span-6 sm:col-span-5 pb-6 sm:pb-8">
+                <p className="text-[13px] sm:text-[14px] md:text-[15px] text-gray-700 leading-relaxed font-light">
+                  Follow the journey of creating an intuitive university study companion offering past exams, structured revision resources, and student tools.
+                </p>
+              </div>
+
+              {/* Right Side: yman.PNG ending flush at bottom right with larger scale */}
+              <div className="col-span-6 sm:col-span-7 relative h-64 sm:h-76 md:h-84 flex items-end justify-end">
+                <div className="relative w-full h-full">
+                  <Image
+                    src="/yman.PNG"
+                    alt="Student with books - nots.co.zw campus learning companion"
+                    fill
+                    className="object-contain object-bottom scale-105 origin-bottom-right"
+                    sizes="(max-width: 640px) 240px, (max-width: 1024px) 300px, 340px"
+                    priority
+                  />
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Right Card */}
-          <div className="flex-grow bg-[#22222f] border border-white/10 rounded-2xl overflow-hidden flex flex-col xl:flex-row min-h-[500px]">
+          {/* Right Side Area: Top 3 Cards Row + Immediate Bold Narrative */}
+          <div className="lg:col-span-7 flex flex-col justify-between gap-5">
             
-            {/* Card Content Area */}
-            <div className="p-8 md:p-12 xl:w-[60%] flex flex-col relative z-10">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeData.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3 }}
-                  className="flex flex-col h-full"
-                >
-                  {/* Card Header */}
-                  <div className="flex items-center gap-5 mb-10">
-                    <div className="w-14 h-14 rounded-xl border border-white/20 flex items-center justify-center text-white/90 bg-white/5">
-                      <activeData.icon className="w-6 h-6" strokeWidth={1.25} />
+            {/* Top Row: Small Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+              {smallCaseStudies.map((cs) => {
+                const isJoyful = cs.id === 'joyful';
+                const isNots = cs.id === 'nots';
+                const hasFullBg = isJoyful || isNots;
+
+                return (
+                  <div
+                    key={cs.id}
+                    className={`${cs.bgClass} rounded-xl p-4 sm:p-5 flex flex-col justify-between min-h-[180px] sm:min-h-[200px] relative overflow-hidden border border-white shadow-none transition-colors duration-200 group`}
+                  >
+                    {/* Full background image for nots.co.zw (blue student theme) and joyful.co.zw */}
+                    {hasFullBg && cs.image && (
+                      <>
+                        <Image
+                          src={cs.image}
+                          alt={cs.title}
+                          fill
+                          className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                          sizes="(max-width: 640px) 100vw, 33vw"
+                        />
+                        {isNots ? (
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/95 via-[#1e3a8a]/70 to-[#1e40af]/50 pointer-events-none" />
+                        ) : (
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/30 pointer-events-none" />
+                        )}
+                      </>
+                    )}
+
+                    {/* Title */}
+                    <h4 className={`text-[14px] sm:text-[15px] font-semibold leading-snug tracking-tight mb-2 relative z-10 ${hasFullBg ? 'text-white' : 'text-charcoal'}`}>
+                      {cs.title}
+                    </h4>
+
+                    {/* Visual for unify */}
+                    {!hasFullBg && cs.image && (
+                      cs.id === 'unify' ? (
+                        <div className="relative w-full h-20 sm:h-22 my-1">
+                          <Image
+                            src={cs.image}
+                            alt={cs.title}
+                            fill
+                            className="object-contain object-center scale-105"
+                            sizes="180px"
+                          />
+                        </div>
+                      ) : null
+                    )}
+
+                    {/* Bottom Arrow Button */}
+                    <div className="mt-auto pt-2 flex items-center justify-end relative z-10">
+                      <Link
+                        href={cs.href}
+                        className={`w-7 sm:w-8 h-7 sm:h-8 rounded-full flex items-center justify-center transition-colors border shadow-none shrink-0 ${
+                          hasFullBg 
+                            ? 'bg-white/90 text-charcoal hover:bg-electric-blue hover:text-white border-white/80' 
+                            : 'bg-white text-charcoal hover:bg-electric-blue hover:text-white border-white'
+                        }`}
+                      >
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-light text-white tracking-tight">
-                      {activeData.label}
-                    </h3>
                   </div>
-
-                  {/* Bullet Points */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 mt-4">
-                    {activeData.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-start">
-                        <div className="w-1.5 h-1.5 rounded-full bg-electric-blue mt-2 mr-4 flex-shrink-0" />
-                        <p className="text-[15px] text-white/70 leading-relaxed font-light">
-                          {feature}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-
-                </motion.div>
-              </AnimatePresence>
+                );
+              })}
             </div>
 
-            {/* Card Image Area */}
-            <div className="xl:w-[40%] h-[300px] xl:h-auto relative overflow-hidden bg-black/20">
-              <div className="absolute inset-0 bg-gradient-to-r from-[#22222f] via-transparent to-transparent z-10 hidden xl:block" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#22222f] via-transparent to-transparent z-10 xl:hidden block" />
+            {/* Seamless Narrative Block */}
+            <div className="pt-1 flex flex-col gap-3">
+              <p className="text-[14px] sm:text-[15px] md:text-[16px] text-gray-700 font-light leading-relaxed">
+                Discover a curated showcase of success stories and insightful client case studies that illuminate the journey of innovation and engineering. From groundbreaking platforms to enterprise workflows, explore real-world solutions that inspire and deliver.
+              </p>
               
-              <Image 
-                src={loanImage}
-                alt="Loan Management System"
-                fill
-                className="object-cover opacity-90 mix-blend-luminosity hover:mix-blend-normal transition-all duration-700"
-              />
+              <div>
+                <Link
+                  href="/case-studies/enterprise-microfinance"
+                  className="inline-flex items-center gap-2 font-semibold text-xs sm:text-sm text-charcoal hover:text-electric-blue border-b border-charcoal/40 hover:border-electric-blue pb-0.5 transition-colors group"
+                >
+                  <span>Explore In Details</span>
+                  <ArrowRight className="w-3.5 sm:w-4 h-3.5 sm:h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
             </div>
-          </div>
-          
-          {/* Mobile Link */}
-          <div className="mt-8 block lg:hidden">
-            <Link href="/loan-management" className="inline-flex items-center gap-2 text-electric-blue font-light hover:opacity-80 transition-opacity border-b border-electric-blue/30 hover:border-electric-blue pb-1 text-sm tracking-wide">
-              View all modules
-              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-            </Link>
+
           </div>
 
         </div>
+
       </div>
     </section>
   );

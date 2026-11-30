@@ -157,9 +157,6 @@ export function ContactPage() {
                         transition={{ duration: 0.6 }}
                         className="max-w-3xl mx-auto text-center"
                     >
-                        <div className="inline-block px-4 py-1.5 mb-6 rounded-sm bg-electric-blue/10 text-electric-blue font-light text-xs tracking-widest uppercase border border-electric-blue/20">
-                            Contact
-                        </div>
                         <h1 className="text-4xl md:text-5xl font-light text-white tracking-tight mb-6">
                             Connect With Us
                         </h1>

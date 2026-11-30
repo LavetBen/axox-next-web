@@ -126,9 +126,6 @@ export default function About() {
                         transition={{ duration: 0.7 }}
                         className="max-w-4xl"
                     >
-                        <div className="inline-flex items-center gap-2 px-3 py-1 bg-electric-blue/20 border border-electric-blue/40 text-blue-300 rounded-sm text-xs font-bold tracking-widest uppercase mb-6">
-                            <span>About Us</span>
-                        </div>
                         <h1 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight mb-8 leading-[1.15]">
                             We engineer software that moves businesses forward.
                         </h1>
@@ -138,14 +135,14 @@ export default function About() {
                         <div className="flex flex-wrap gap-4">
                             <Link 
                                 href="/contact" 
-                                className="inline-flex items-center gap-2 bg-electric-blue hover:bg-blue-700 text-white px-7 py-3.5 font-bold text-[14px] tracking-wide uppercase transition-all rounded-sm shadow-md"
+                                className="inline-flex items-center gap-2 bg-electric-blue hover:bg-blue-700 text-white px-7 py-3.5 font-medium text-[14px] tracking-normal transition-all rounded-sm shadow-md"
                             >
                                 <span>Start a Conversation</span>
                                 <FontAwesomeIcon icon={faArrowRight} className="w-3.5 h-3.5" />
                             </Link>
                             <Link 
                                 href="/portfolio" 
-                                className="inline-flex items-center gap-2 bg-transparent hover:bg-white/10 text-white border border-white/30 hover:border-white px-7 py-3.5 font-bold text-[14px] tracking-wide uppercase transition-all rounded-sm"
+                                className="inline-flex items-center gap-2 bg-transparent hover:bg-white/10 text-white border border-white/30 hover:border-white px-7 py-3.5 font-medium text-[14px] tracking-normal transition-all rounded-sm"
                             >
                                 <span>View Our Work</span>
                             </Link>
@@ -170,7 +167,7 @@ export default function About() {
                                 <div className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight mb-2">
                                     <span className="text-electric-blue font-medium">{stat.value}</span>
                                 </div>
-                                <div className="text-sm font-semibold tracking-wide uppercase text-white/90 mb-1">
+                                <div className="text-sm font-semibold tracking-normal text-white/90 mb-1">
                                     {stat.label}
                                 </div>
                                 <div className="text-xs text-white/60 font-light">
@@ -192,9 +189,6 @@ export default function About() {
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
                         >
-                            <span className="text-xs font-bold tracking-[0.2em] uppercase text-electric-blue block mb-4">
-                                Who We Are
-                            </span>
                             <h2 className="text-3xl sm:text-4xl font-light text-charcoal tracking-tight mb-6 leading-snug">
                                 Technical expertise paired with clear commercial awareness.
                             </h2>
@@ -285,9 +279,6 @@ export default function About() {
             <section className="py-24 bg-gray-50 border-y border-gray-100">
                 <div className="section-container">
                     <div className="max-w-3xl mb-16">
-                        <span className="text-xs font-bold tracking-[0.2em] uppercase text-electric-blue block mb-3">
-                            Guiding Principles
-                        </span>
                         <h2 className="text-3xl sm:text-4xl font-light text-charcoal tracking-tight mb-4">
                             How we build, decide, and collaborate.
                         </h2>
@@ -331,9 +322,6 @@ export default function About() {
                 <div className="section-container">
                     <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
                         <div className="max-w-2xl">
-                            <span className="text-xs font-bold tracking-[0.2em] uppercase text-electric-blue block mb-3">
-                                Our Teams
-                            </span>
                             <h2 className="text-3xl sm:text-4xl font-light text-charcoal tracking-tight">
                                 Cross-functional delivery squads.
                             </h2>
@@ -384,9 +372,6 @@ export default function About() {
             <section className="py-24 bg-[#101828] text-white">
                 <div className="section-container">
                     <div className="max-w-3xl mb-16">
-                        <span className="text-xs font-bold tracking-[0.2em] uppercase text-electric-blue block mb-3">
-                            Milestones
-                        </span>
                         <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-white mb-4">
                             Our Journey & Evolution
                         </h2>

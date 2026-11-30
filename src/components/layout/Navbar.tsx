@@ -45,12 +45,12 @@ const industryLinks = [
 ];
 
 const navLinks = [
-  { name: 'SERVICES', path: '/services' },
-  { name: 'PRICING', path: '/pricing' },
-  { name: 'PORTFOLIO', path: '/portfolio' },
-  { name: 'CONTACT', path: '/contact' },
-  { name: 'QUOTE', path: '/quote' },
-  { name: 'COMPANY', path: '/company' },
+  { name: 'Services', path: '/services' },
+  { name: 'Pricing', path: '/pricing' },
+  { name: 'Portfolio', path: '/portfolio' },
+  { name: 'Contact', path: '/contact' },
+  { name: 'Quote', path: '/quote' },
+  { name: 'Company', path: '/company' },
 ];
 
 export const Navbar = () => {
@@ -110,7 +110,7 @@ export const Navbar = () => {
                   <Link
                     key={link.path}
                     href={link.path}
-                    className="flex items-center gap-1.5 text-charcoal hover:text-black text-[13px] font-semibold tracking-wide uppercase transition-colors"
+                    className="flex items-center gap-1.5 text-charcoal hover:text-black text-[14px] font-medium tracking-normal transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -125,11 +125,11 @@ export const Navbar = () => {
                 >
                   <Link
                     href="/industries"
-                    className={`flex items-center gap-1.5 text-[13px] font-semibold tracking-wide uppercase transition-colors ${
+                    className={`flex items-center gap-1.5 text-[14px] font-medium tracking-normal transition-colors ${
                       isIndustriesOpen ? 'text-electric-blue' : 'text-charcoal hover:text-black'
                     }`}
                   >
-                    INDUSTRIES
+                    Industries
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${isIndustriesOpen ? 'rotate-180' : ''}`}
                     />
@@ -147,8 +147,8 @@ export const Navbar = () => {
                       >
                         <div className="p-10">
                           {/* Section label */}
-                          <p className="text-[13px] font-semibold tracking-wide uppercase text-gray-400 mb-6">
-                            INDUSTRIES
+                          <p className="text-[13px] font-semibold tracking-wide text-gray-400 mb-6">
+                            Industries
                           </p>
 
                           {/* 3-column industry grid */}
@@ -181,9 +181,9 @@ export const Navbar = () => {
                           <div className="mt-8 pt-6 border-t border-gray-100">
                             <Link
                               href="/industries"
-                              className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.15em] text-electric-blue hover:opacity-75 transition-opacity"
+                              className="inline-flex items-center gap-2 text-[12px] font-semibold text-electric-blue hover:opacity-75 transition-opacity"
                             >
-                              INDUSTRIES
+                              All Industries
                               <ArrowRight className="w-4 h-4" />
                             </Link>
                           </div>
@@ -195,9 +195,9 @@ export const Navbar = () => {
 
                 <Link
                   href="/quote"
-                  className="flex items-center gap-1.5 text-charcoal hover:text-black text-[13px] font-semibold tracking-wide uppercase transition-colors"
+                  className="flex items-center gap-1.5 text-charcoal hover:text-black text-[14px] font-medium tracking-normal transition-colors"
                 >
-                  GET QUOTE
+                  Get Quote
                 </Link>
               </div>
 
@@ -253,7 +253,7 @@ export const Navbar = () => {
                 onClick={() => setIsMobileIndustriesOpen(!isMobileIndustriesOpen)}
                 className="flex items-center justify-between text-2xl font-medium text-charcoal py-3 border-b border-gray-50 w-full text-left"
               >
-                INDUSTRIES
+                Industries
                 <ChevronDown
                   className={`w-5 h-5 transition-transform duration-200 ${isMobileIndustriesOpen ? 'rotate-180' : ''}`}
                 />
@@ -286,7 +286,7 @@ export const Navbar = () => {
               </AnimatePresence>
 
               <Link href="/quote" className="text-2xl font-medium text-charcoal py-3 border-b border-gray-50">
-                GET QUOTE
+                Get Quote
               </Link>
 
               <div className="mt-8 flex flex-col gap-4">

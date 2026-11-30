@@ -78,9 +78,6 @@ export function LoanManagementPage() {
                 transition={{ duration: 0.8, ease: "easeOut" }}
                 className="text-left"
             >
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-white/10 border border-white/20 text-white/90 text-xs tracking-wider uppercase mb-6 backdrop-blur-sm font-normal">
-                  Platform Features
-                </div>
                 <h1 className="text-4xl md:text-6xl font-light tracking-tight mb-8 text-white">
                     Next-Gen Loan <br className="hidden md:block"/>Management System
                 </h1>

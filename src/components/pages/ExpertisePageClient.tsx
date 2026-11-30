@@ -70,7 +70,7 @@ export function ExpertisePageClient({ slug }: { slug: string }) {
             <div className="flex flex-wrap gap-4">
               <Link
                 href="/quote"
-                className="inline-flex items-center gap-2 bg-electric-blue text-white px-8 py-4 text-[13px] font-bold uppercase tracking-widest hover:bg-blue-700 transition-all duration-300 shadow-lg shadow-blue-500/20 group rounded-none"
+                className="inline-flex items-center gap-2 bg-electric-blue text-white px-8 py-4 text-[14px] font-medium tracking-normal hover:bg-blue-700 transition-all duration-300 shadow-lg shadow-blue-500/20 group rounded-none"
               >
                 Discuss Your Project
                 <FontAwesomeIcon icon={faArrowRight} className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

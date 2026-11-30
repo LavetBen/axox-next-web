@@ -98,32 +98,32 @@ const services = [
 
 const processSteps = [
     {
-        step: "STEP 1",
+        step: "Step 1",
         title: "Requirement Definition",
         description: "We dive deep to understand your vision, goals, and users. This collaborative stage shapes the foundation of your project, ensuring perfect alignment with your needs."
     },
     {
-        step: "STEP 2",
+        step: "Step 2",
         title: "UX/UI & Technical Design",
         description: "Our design maestros craft a captivating user experience (UX) and visually stunning interface (UI), while our technical architects lay the groundwork for a powerful and secure solution."
     },
     {
-        step: "STEP 3",
+        step: "Step 3",
         title: "Development",
         description: "Axox's skilled developers bring your vision to life, meticulously crafting a high-performance application using the latest technologies and best practices."
     },
     {
-        step: "STEP 4",
+        step: "Step 4",
         title: "Test and QA",
         description: "We leave no stone unturned. Rigorous testing by our QA experts ensures your application is bug-free, secure, and delivers a flawless user experience across all devices."
     },
     {
-        step: "STEP 5",
+        step: "Step 5",
         title: "Deployment",
         description: "Seamlessly launch your application to the world. We handle everything from server configuration to performance optimization, ensuring a smooth and successful debut."
     },
     {
-        step: "STEP 6",
+        step: "Step 6",
         title: "Support and Project Management",
         description: "Your success is our mission. We provide ongoing support, maintenance, and updates, while our dedicated project managers keep you informed throughout the entire journey."
     }
@@ -165,7 +165,7 @@ export function ServicesPage() {
                 <div className="section-container">
                     {/* Header Bar */}
                     <div className="bg-[#1a1a24] text-white py-5 px-8 rounded-t-sm font-medium text-[16px] tracking-wide flex flex-col sm:flex-row items-start sm:items-center justify-between shadow-lg shadow-electric-blue/10 gap-2">
-                        <span className="text-electric-blue font-bold tracking-wider uppercase text-sm">Our Capabilities</span>
+                        <span className="text-electric-blue font-semibold text-sm">Our Capabilities</span>
                         <span className="font-light opacity-80 text-sm">A Selection of Our Digital Services and What They Will Deliver for You</span>
                     </div>
                     
@@ -189,7 +189,7 @@ export function ServicesPage() {
                                 <div className="mt-auto">
                                     <Link
                                         href="/contact"
-                                        className="inline-flex items-center gap-2 text-charcoal font-semibold text-[13px] uppercase tracking-wide group hover:text-black"
+                                        className="inline-flex items-center gap-2 text-charcoal font-medium text-[14px] group hover:text-black"
                                     >
                                         Contact Us
                                         <svg 

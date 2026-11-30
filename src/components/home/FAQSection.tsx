@@ -40,19 +40,19 @@ export const FAQSection = () => {
   };
 
   return (
-    <section className="bg-white py-16 md:py-24">
-      <div className="section-container max-w-4xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-light text-charcoal mb-10 text-left">
+    <section className="bg-white py-12 sm:py-16 md:py-20 border-b border-gray-100 font-cerebri">
+      <div className="section-container max-w-7xl mx-auto px-4 sm:px-6">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light text-charcoal mb-8 sm:mb-10 text-left tracking-tight">
           Frequently Asked Questions
         </h2>
         
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3.5">
           {faqs.map((faq) => {
             const isOpen = openId === faq.id;
             return (
               <div 
                 key={faq.id} 
-                className="bg-[#f0f2f5] overflow-hidden rounded-sm transition-colors duration-200"
+                className="bg-[#f0f2f5] overflow-hidden rounded-2xl md:rounded-3xl border border-gray-200/60 transition-colors duration-200"
               >
                 <button
                   onClick={() => toggleFaq(faq.id)}

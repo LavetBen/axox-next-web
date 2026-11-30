@@ -140,7 +140,7 @@ export default function Pricing() {
                                             }`}
                                     >
                                         {tier.popular && (
-                                            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-electric-blue text-white px-4 py-1 rounded-sm text-xs font-bold tracking-wider uppercase">
+                                            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-electric-blue text-white px-3.5 py-0.5 rounded-sm text-xs font-medium tracking-normal">
                                                 Most Popular
                                             </div>
                                         )}
@@ -161,7 +161,7 @@ export default function Pricing() {
                                         </ul>
                                         <Link
                                             href="/quote"
-                                            className={`w-full block text-center px-6 py-4 rounded-sm text-[13px] font-semibold tracking-wide uppercase transition-all duration-300 mt-auto ${
+                                            className={`w-full block text-center px-6 py-4 rounded-sm text-[14px] font-medium tracking-normal transition-all duration-300 mt-auto ${
                                                 tier.popular 
                                                 ? 'bg-electric-blue text-white hover:opacity-90' 
                                                 : 'bg-transparent border border-white/20 text-white hover:border-electric-blue hover:text-electric-blue hover:bg-electric-blue/5'

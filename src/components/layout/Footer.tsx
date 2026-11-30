@@ -35,6 +35,13 @@ const servicesOptimisation = [
   'Quality Assurance'
 ];
 
+const caseStudiesLinks = [
+  { name: 'nots.co.zw: EdTech Platform', path: '/case-studies/nots-co-zw' },
+  { name: 'joyful.co.zw: Event RSVPs', path: '/case-studies/joyful-co-zw' },
+  { name: 'unify.co.zw: Student Housing', path: '/case-studies/unify-co-zw' },
+  { name: 'Enterprise Lending System', path: '/case-studies/enterprise-microfinance' }
+];
+
 const expertiseLinks = [
   { name: 'Frontend Development', path: '/expertise/frontend-development' },
   { name: 'Backend Systems', path: '/expertise/backend-systems' },
@@ -114,37 +121,35 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* Column 2 & 3: Services (Spans 2 columns) */}
+          {/* Column 2 & 3: Services & Case Studies (Spans 2 columns) */}
           <div className="hidden lg:grid lg:col-span-2 grid-cols-2 gap-8">
-            <div className="col-span-2">
-              <h3 className="text-[28px] font-light mb-8 text-white">Services</h3>
-            </div>
-            
-            {/* Engineering & Advisory */}
             <div>
+              <h3 className="text-[28px] font-light mb-8 text-white">Services</h3>
               <div className="mb-10">
-                <h4 className="text-[13px] mb-4 text-white uppercase tracking-widest">Engineering</h4>
+                <h4 className="text-[13px] mb-4 text-white font-medium tracking-normal">Engineering</h4>
                 <ul className="space-y-3">
                   {servicesEngineering.map(service => (
                     <li key={service.name}><Link href={service.path} className="text-[13px] text-white hover:text-white/50 transition-colors">{service.name}</Link></li>
                   ))}
                 </ul>
               </div>
-
             </div>
             
-            {/* Data & AI & Optimisation */}
+            {/* Case Studies */}
             <div>
+              <h3 className="text-[28px] font-light mb-8 text-white">Case Studies</h3>
               <div className="mb-10">
-                <h4 className="text-[13px] mb-2 text-white uppercase tracking-widest">Tuck No-Code Builder</h4>
-                <p className="text-[12px] text-white mb-4 leading-relaxed">
-                  Launch a professional e-commerce store in minutes without writing a single line of code.
-                </p>
-                <div className="flex flex-col space-y-2">
-                  <a href="https://tuck.co.zw/" target="_blank" rel="noopener noreferrer" className="text-[13px] text-electric-blue font-semibold hover:text-electric-blue/70 transition-colors flex items-center gap-2">Visit Website <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="w-3 h-3" /></a>
-                </div>
+                <h4 className="text-[13px] mb-4 text-white font-medium tracking-normal">Featured Work</h4>
+                <ul className="space-y-3">
+                  {caseStudiesLinks.map(cs => (
+                    <li key={cs.name}>
+                      <Link href={cs.path} className="text-[13px] text-white hover:text-white/50 transition-colors">
+                        {cs.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
-
             </div>
           </div>
 
@@ -181,27 +186,25 @@ export const Footer = () => {
           {/* Mobile Accordions (Hidden on Desktop) */}
           <div className="lg:hidden col-span-1 space-y-2 mt-8 border-t border-white/10 pt-4">
             <MobileFooterSection title="Services">
-               <div className="pl-4 space-y-8">
-                 <div>
-                     <h4 className="text-sm mb-4 text-white uppercase tracking-widest">Engineering</h4>
-                     <ul className="space-y-3">
-                       {servicesEngineering.map(service => <li key={service.name}><Link href={service.path} className="text-[13px] text-white hover:text-white/50 transition-colors">{service.name}</Link></li>)}
-                    </ul>
-                 </div>
+              <div className="pl-4 space-y-3">
+                <ul className="space-y-3">
+                  {servicesEngineering.map(service => (
+                    <li key={service.name}><Link href={service.path} className="text-[13px] text-white hover:text-white/50 transition-colors">{service.name}</Link></li>
+                  ))}
+                </ul>
+              </div>
+            </MobileFooterSection>
 
-                 <div>
-                     <h4 className="text-sm mb-2 text-white uppercase tracking-widest">Tuck No-Code Builder</h4>
-                     <p className="text-[12px] text-white mb-3 leading-relaxed">
-                       Launch a professional e-commerce store in minutes without writing a single line of code.
-                     </p>
-                     <div className="text-[13px] text-white/50 space-y-3">
-                       <div className="flex flex-col space-y-2">
-                         <a href="https://tuck.co.zw/" target="_blank" rel="noopener noreferrer" className="text-[13px] text-electric-blue font-semibold hover:text-electric-blue/70 transition-colors flex items-center gap-2">Visit Website <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="w-3 h-3" /></a>
-                      </div>
-                    </div>
-                 </div>
-
-               </div>
+            <MobileFooterSection title="Case Studies">
+              <ul className="space-y-3 pl-4">
+                {caseStudiesLinks.map(cs => (
+                  <li key={cs.name}>
+                    <Link href={cs.path} className="text-[13px] text-white hover:text-white/50 transition-colors">
+                      {cs.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </MobileFooterSection>
 
             <MobileFooterSection title="Expertise">

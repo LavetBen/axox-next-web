@@ -168,9 +168,6 @@ export function PortfolioPage() {
         <div className="section-container">
           <div className="grid md:grid-cols-2 gap-12 items-end">
             <div>
-              <span className="text-xs font-mono font-medium tracking-[0.2em] uppercase text-electric-blue block mb-4">
-                Selected Work
-              </span>
               <h1 className="text-[36px] sm:text-[44px] md:text-[52px] font-light leading-[1.1] tracking-tight text-white">
                 Modern software engineered for <span className="font-semibold text-white">real business impact</span>.
               </h1>
@@ -222,9 +219,6 @@ export function PortfolioPage() {
       {/* ── Bottom CTA ── */}
       <section className="border-t border-gray-100 py-20 bg-off-white">
         <div className="section-container text-center">
-          <span className="text-xs font-mono font-medium tracking-[0.2em] uppercase text-electric-blue block mb-4">
-            Start a project
-          </span>
           <h2 className="text-[34px] md:text-[48px] font-light text-charcoal leading-tight mb-8">
             Let&apos;s engineer your next<br /><span className="font-medium">digital product</span>.
           </h2>

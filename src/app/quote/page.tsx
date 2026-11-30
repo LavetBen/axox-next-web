@@ -420,7 +420,7 @@ export default function Quote() {
                                 <button
                                     type="button"
                                     onClick={prevStep}
-                                    className="px-6 py-3 rounded-sm border border-white/10 text-white/70 hover:text-white hover:border-white/30 transition-colors flex items-center gap-2 font-light text-sm tracking-wide uppercase"
+                                    className="px-6 py-3 rounded-sm border border-white/10 text-white/70 hover:text-white hover:border-white/30 transition-colors flex items-center gap-2 font-medium text-sm tracking-normal"
                                 >
                                     <FontAwesomeIcon icon={faArrowLeft} className="w-3.5 h-3.5" />
                                     Previous
@@ -434,7 +434,7 @@ export default function Quote() {
                                     type="button"
                                     onClick={nextStep}
                                     disabled={!isStepValid()}
-                                    className="px-8 py-3 rounded-sm bg-electric-blue text-white hover:opacity-90 transition-opacity flex items-center gap-2 font-semibold text-[13px] tracking-widest uppercase disabled:opacity-30 disabled:cursor-not-allowed"
+                                    className="px-8 py-3 rounded-sm bg-electric-blue text-white hover:opacity-90 transition-opacity flex items-center gap-2 font-medium text-sm tracking-normal disabled:opacity-30 disabled:cursor-not-allowed"
                                 >
                                     Next
                                     <FontAwesomeIcon icon={faArrowRight} className="w-3.5 h-3.5" />
@@ -443,7 +443,7 @@ export default function Quote() {
                                 <button
                                     type="submit"
                                     disabled={!isStepValid() || isSubmitting}
-                                    className="px-8 py-3 rounded-sm bg-electric-blue text-white hover:opacity-90 transition-opacity flex items-center gap-2 font-semibold text-[13px] tracking-widest uppercase disabled:opacity-30 disabled:cursor-not-allowed"
+                                    className="px-8 py-3 rounded-sm bg-electric-blue text-white hover:opacity-90 transition-opacity flex items-center gap-2 font-medium text-sm tracking-normal disabled:opacity-30 disabled:cursor-not-allowed"
                                 >
                                     {isSubmitting ? 'Submitting...' : 'Submit Quote Request'}
                                     <FontAwesomeIcon icon={faArrowRight} className="w-3.5 h-3.5" />
