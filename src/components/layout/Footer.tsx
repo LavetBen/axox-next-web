@@ -99,23 +99,23 @@ const MobileFooterSection = ({ title, children }: { title: string, children: Rea
 
 export const Footer = () => {
   return (
-    <footer className="bg-[#101828] text-white/80 font-sans">
+    <footer className="bg-[#101828] text-white/75 font-cerebri font-light">
       <div className="section-container pt-16 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-6 gap-x-8 gap-y-12">
           
           {/* Column 1: Brand / Info */}
           <div className="lg:col-span-1">
             <Link href="/" className="inline-block mb-10">
-              <span className="text-3xl font-bold text-white">
+              <span className="text-3xl font-semibold text-white">
                 axox
               </span>
             </Link>
             
             <div className="mb-8">
-              <p className="text-[13px] text-white mb-2">
+              <p className="text-[13px] font-light text-white/75 mb-2">
                 Harare, Zimbabwe
               </p>
-              <a href="tel:+263780755864" className="text-[13px] text-white font-bold hover:text-white/50 transition-colors">
+              <a href="tel:+263780755864" className="text-[13px] text-white/85 font-normal hover:text-white transition-colors">
                 +263 78 075 5864
               </a>
             </div>
@@ -124,12 +124,12 @@ export const Footer = () => {
           {/* Column 2 & 3: Services & Case Studies (Spans 2 columns) */}
           <div className="hidden lg:grid lg:col-span-2 grid-cols-2 gap-8">
             <div>
-              <h3 className="text-[28px] font-light mb-8 text-white">Services</h3>
+              <h3 className="text-[26px] font-light mb-8 text-white/95">Services</h3>
               <div className="mb-10">
-                <h4 className="text-[13px] mb-4 text-white font-medium tracking-normal">Engineering</h4>
+                <h4 className="text-[13px] mb-4 text-white/55 font-normal tracking-normal">Engineering</h4>
                 <ul className="space-y-3">
                   {servicesEngineering.map(service => (
-                    <li key={service.name}><Link href={service.path} className="text-[13px] text-white hover:text-white/50 transition-colors">{service.name}</Link></li>
+                    <li key={service.name}><Link href={service.path} className="text-[13px] font-light text-white/75 hover:text-white transition-colors">{service.name}</Link></li>
                   ))}
                 </ul>
               </div>
@@ -137,13 +137,13 @@ export const Footer = () => {
             
             {/* Case Studies */}
             <div>
-              <h3 className="text-[28px] font-light mb-8 text-white">Case Studies</h3>
+              <h3 className="text-[26px] font-light mb-8 text-white/95">Case Studies</h3>
               <div className="mb-10">
-                <h4 className="text-[13px] mb-4 text-white font-medium tracking-normal">Featured Work</h4>
+                <h4 className="text-[13px] mb-4 text-white/55 font-normal tracking-normal">Featured Work</h4>
                 <ul className="space-y-3">
                   {caseStudiesLinks.map(cs => (
                     <li key={cs.name}>
-                      <Link href={cs.path} className="text-[13px] text-white hover:text-white/50 transition-colors">
+                      <Link href={cs.path} className="text-[13px] font-light text-white/75 hover:text-white transition-colors">
                         {cs.name}
                       </Link>
                     </li>
@@ -155,30 +155,30 @@ export const Footer = () => {
 
           {/* Column 4: Expertise */}
           <div className="hidden lg:block lg:col-span-1">
-            <h3 className="text-[28px] font-light mb-8 text-white">Expertise</h3>
+            <h3 className="text-[26px] font-light mb-8 text-white/95">Expertise</h3>
             <ul className="space-y-3 mt-14">
               {expertiseLinks.map(link => (
-                <li key={link.name}><Link href={link.path} className="text-[13px] text-white hover:text-white/50 transition-colors">{link.name}</Link></li>
+                <li key={link.name}><Link href={link.path} className="text-[13px] font-light text-white/75 hover:text-white transition-colors">{link.name}</Link></li>
               ))}
             </ul>
           </div>
 
           {/* Column 5: Industries */}
           <div className="hidden lg:block lg:col-span-1">
-            <h3 className="text-[28px] font-light mb-8 text-white">Industries</h3>
+            <h3 className="text-[26px] font-light mb-8 text-white/95">Industries</h3>
             <ul className="space-y-3 mt-14">
               {industriesLinks.map(link => (
-                <li key={link.name}><Link href={link.path} className="text-[13px] text-white hover:text-white/50 transition-colors">{link.name}</Link></li>
+                <li key={link.name}><Link href={link.path} className="text-[13px] font-light text-white/75 hover:text-white transition-colors">{link.name}</Link></li>
               ))}
             </ul>
           </div>
 
           {/* Column 6: Company */}
           <div className="hidden lg:block lg:col-span-1">
-            <h3 className="text-[28px] font-light mb-8 text-white">Company</h3>
+            <h3 className="text-[26px] font-light mb-8 text-white/95">Company</h3>
             <ul className="space-y-3 mt-14">
               {companyLinks.map(link => (
-                <li key={link.name}><Link href={link.path} className="text-[13px] text-white hover:text-white/50 transition-colors">{link.name}</Link></li>
+                <li key={link.name}><Link href={link.path} className="text-[13px] font-light text-white/75 hover:text-white transition-colors">{link.name}</Link></li>
               ))}
             </ul>
           </div>
@@ -189,7 +189,7 @@ export const Footer = () => {
               <div className="pl-4 space-y-3">
                 <ul className="space-y-3">
                   {servicesEngineering.map(service => (
-                    <li key={service.name}><Link href={service.path} className="text-[13px] text-white hover:text-white/50 transition-colors">{service.name}</Link></li>
+                    <li key={service.name}><Link href={service.path} className="text-[13px] font-light text-white/75 hover:text-white transition-colors">{service.name}</Link></li>
                   ))}
                 </ul>
               </div>
@@ -199,7 +199,7 @@ export const Footer = () => {
               <ul className="space-y-3 pl-4">
                 {caseStudiesLinks.map(cs => (
                   <li key={cs.name}>
-                    <Link href={cs.path} className="text-[13px] text-white hover:text-white/50 transition-colors">
+                    <Link href={cs.path} className="text-[13px] font-light text-white/75 hover:text-white transition-colors">
                       {cs.name}
                     </Link>
                   </li>
@@ -209,19 +209,19 @@ export const Footer = () => {
 
             <MobileFooterSection title="Expertise">
                <ul className="space-y-3 pl-4">
-                   {expertiseLinks.map(link => <li key={link.name}><Link href={link.path} className="text-[13px] text-white hover:text-white/50 transition-colors">{link.name}</Link></li>)}
+                   {expertiseLinks.map(link => <li key={link.name}><Link href={link.path} className="text-[13px] font-light text-white/75 hover:text-white transition-colors">{link.name}</Link></li>)}
                </ul>
             </MobileFooterSection>
 
             <MobileFooterSection title="Industries">
                <ul className="space-y-3 pl-4">
-                   {industriesLinks.map(link => <li key={link.name}><Link href={link.path} className="text-[13px] text-white hover:text-white/50 transition-colors">{link.name}</Link></li>)}
+                   {industriesLinks.map(link => <li key={link.name}><Link href={link.path} className="text-[13px] font-light text-white/75 hover:text-white transition-colors">{link.name}</Link></li>)}
                </ul>
             </MobileFooterSection>
 
             <MobileFooterSection title="Company">
                <ul className="space-y-3 pl-4">
-                   {companyLinks.map(link => <li key={link.name}><Link href={link.path} className="text-[13px] text-white hover:text-white/50 transition-colors">{link.name}</Link></li>)}
+                   {companyLinks.map(link => <li key={link.name}><Link href={link.path} className="text-[13px] font-light text-white/75 hover:text-white transition-colors">{link.name}</Link></li>)}
                </ul>
             </MobileFooterSection>
             

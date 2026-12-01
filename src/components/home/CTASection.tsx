@@ -55,20 +55,22 @@ export const CTASection = () => {
             </div>
           </div>
 
-          {/* Bottom Action Bar - Full Width on Mobile, Side-by-side on Tablet/Desktop */}
-          <div className="absolute bottom-4 sm:bottom-6 md:bottom-8 left-0 right-0 z-20 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3.5 px-4 sm:px-6">
+          {/* Bottom Action Bar - Side-by-side across all screen sizes */}
+          <div className="absolute bottom-4 sm:bottom-6 md:bottom-8 left-0 right-0 z-20 flex flex-row items-center justify-center gap-2 sm:gap-3.5 px-3 sm:px-6">
             <Link
               href="/quote"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-electric-blue hover:bg-blue-600 text-white text-xs sm:text-sm md:text-base font-medium tracking-normal transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-105 group border border-blue-400/30 text-center"
+              className="whitespace-nowrap inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-7 py-2.5 sm:py-3 rounded-full bg-electric-blue hover:bg-blue-600 text-white text-xs sm:text-sm md:text-base font-medium tracking-normal transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-105 group border border-blue-400/30 text-center"
             >
-              <span>Start Your Project</span>
-              <ArrowRight className="w-3.5 sm:w-4 h-3.5 sm:h-4 transition-transform group-hover:translate-x-1" />
+              <span className="sm:hidden">Start Project</span>
+              <span className="hidden sm:inline">Start Your Project</span>
+              <ArrowRight className="w-3.5 sm:w-4 h-3.5 sm:h-4 transition-transform group-hover:translate-x-1 shrink-0" />
             </Link>
             <Link
               href="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-white text-xs sm:text-sm md:text-base font-medium tracking-normal border border-white/40 hover:border-white transition-all duration-300 hover:scale-105 text-center"
+              className="whitespace-nowrap inline-flex items-center justify-center px-4 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-white text-xs sm:text-sm md:text-base font-medium tracking-normal border border-white/40 hover:border-white transition-all duration-300 hover:scale-105 text-center"
             >
-              Schedule a Discovery Call
+              <span className="sm:hidden">Book a Call</span>
+              <span className="hidden sm:inline">Schedule a Discovery Call</span>
             </Link>
           </div>
 
